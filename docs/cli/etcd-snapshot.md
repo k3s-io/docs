@@ -207,14 +207,18 @@ Doing so may cause the apiserver to fail to decode resource versions that are no
 
 ### Snapshot Restore Steps
 
+:::warning
+A restore is highly disruptive. Before you start, stop the clients that run outside the cluster and watch it, such as Rancher, CI jobs or an off-cluster kubectl. They hold resource versions from before the restore and can resume their watches without seeing what the restore undid. Start them again once all nodes are back up.
+:::
+
 Select the tab below that matches your cluster configuration.
 
 <Tabs queryString="etcdsnap">
 <TabItem value="Single Server" default>
 
-1. Stop the K3s service:
+1. On each node, stop the K3s service and all running pod processes:
     ```bash
-    systemctl stop k3s
+    k3s-killall.sh
     ```
 
 2. Run `k3s server` with the `--cluster-reset` flag, and `--cluster-reset-restore-path` indicating the path to the snapshot to restore.
@@ -237,6 +241,12 @@ Select the tab below that matches your cluster configuration.
     ```bash
     systemctl start k3s
     ```
+
+4. On each agent, start K3s again:
+    ```bash
+    systemctl start k3s-agent
+    ```
+
 If an etcd-s3 backup configuration is defined within the K3s config file, the k3s restore will attempt to pull the snapshot file from the configured S3 bucket. In this instance only the snapshot filename should be passed in the argument `--cluster-reset-restore-path`. To restore from a local snapshot file, where an etcd-s3 backup configuration is present, add the argument `--etcd-s3=false` and pass the full path to the local snapshot file in the argument `--cluster-reset-restore-path`.
 
 As a safety mechanism, when K3s resets the cluster, it creates an empty file at `/var/lib/rancher/k3s/server/db/reset-flag` that prevents users from accidentally running multiple cluster resets in succession. This file is deleted when K3s starts normally.
@@ -246,9 +256,9 @@ As a safety mechanism, when K3s resets the cluster, it creates an empty file at 
 
 In this example there are 3 servers, `S1`, `S2`, and `S3`. The snapshot is located on `S1`.
 
-1. Stop K3s on all servers:
+1. On all servers and agents, stop the K3s service and all running pod processes:
     ```bash
-    systemctl stop k3s
+    k3s-killall.sh
     ```
 
 2. On S1, run `k3s server` with the `--cluster-reset` option, and `--cluster-reset-restore-path` indicating the path to the snapshot to restore.
@@ -281,6 +291,11 @@ In this example there are 3 servers, `S1`, `S2`, and `S3`. The snapshot is locat
 5. On S2 and S3, start K3s again to join the restored cluster:
     ```bash
     systemctl start k3s
+    ```
+
+6. On each agent, start K3s again:
+    ```bash
+    systemctl start k3s-agent
     ```
 
 If an etcd-s3 backup configuration is defined within the K3s config file, the k3s restore will attempt to pull the snapshot file from the configured S3 bucket. In this instance only the snapshot filename should be passed in the argument `--cluster-reset-restore-path`. To restore from a local snapshot file, where an etcd-s3 backup configuration is present, add the argument `--etcd-s3=false` and pass the full path to the local snapshot file in the argument `--cluster-reset-restore-path`.
