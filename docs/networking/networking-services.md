@@ -67,6 +67,8 @@ Gateway API is a family of Kubernetes resources that provide dynamic infrastruct
 <TabItem value="K3s v1.37+" default>
 The gateway API is natively bundled into K3s. When deploying, K3s installs the helm chart `gateway-api-crd`, which adds the gateway-api stable CRDs.
 
+If the `helm-install-gateway-api-crd` Job is Pending because its pod cannot tolerate your node taints, see [Tolerations for Helm Jobs](../add-ons/helm.md#tolerations-for-helm-jobs).
+
 If you don't want K3s to install them, you can disable it by setting the following configuration in the control-plane nodes:
 ```bash
 disable: gateway-api-crd
