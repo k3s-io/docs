@@ -33,7 +33,7 @@ The `helm-controller-arg` flag is available since the K3s July 2026 releases: v1
 
 If a Helm Job pod stays Pending because of node taints, configure `job-tolerations` on each K3s server. Match the key and effect of each taint you added to the nodes where Helm Jobs should run. Use `operator: Equal` with `value` to match a specific taint value.
 
-The example below matches a `node-role.kubernetes.io/control-plane:NoSchedule` taint that you added.
+The example below configures helm job pods to tolerate a `node-role.kubernetes.io/control-plane:NoSchedule` taint:
 
 ```yaml
 # /etc/rancher/k3s/config.yaml
