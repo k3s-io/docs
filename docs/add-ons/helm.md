@@ -29,6 +29,17 @@ You can specify `helm-controller-arg` multiple times in CLI form, or as a YAML l
 The `helm-controller-arg` flag is available since the K3s July 2026 releases: v1.36.3+k3s1, v1.35.7+k3s1, v1.34.10+k3s1, v1.33.13+k3s2
 :::
 
+### Tolerations for Helm Jobs
+
+If a Helm Job pod stays Pending because all eligible nodes have an untolerated taint, configure `job-tolerations` on each K3s server. For example, to tolerate the control-plane `NoSchedule` taint:
+
+```yaml
+# /etc/rancher/k3s/config.yaml
+helm-controller-arg:
+  - 'job-tolerations=[{"key":"node-role.kubernetes.io/control-plane","operator":"Exists","effect":"NoSchedule"}]'
+```
+
+Add the entry to your existing `helm-controller-arg` list, if present. Restart the K3s servers to apply the configuration to Helm Jobs. This setting applies to all Helm Controller Jobs. Pods created by the charts use the tolerations configured for those workloads.
 
 ### HelmChart Field Definitions
 
@@ -50,7 +61,7 @@ The `name` field should follow the Helm chart naming conventions, in addition to
 | spec.plainHTTP | false | Use insecure HTTP connections for the chart download. | `--plain-http` |
 | spec.insecureSkipTLSVerify | false | Skip TLS certificate checks for the chart download. | `--insecure-skip-tls-verify` |
 | spec.helmVersion | v3 | Helm version to use. Only `v3` is currently supported. |  |
-| spec.bootstrap | false | Set to True if this chart is needed to bootstrap the cluster (Cloud Controller Manager, etc) |  |
+| spec.bootstrap | false | Set to true for charts needed to bootstrap the cluster, such as a cloud controller manager. Bootstrap Jobs require a control-plane node. |  |
 | spec.jobImage | | Specify the image to use when installing the helm chart. E.g. rancher/klipper-helm:v0.3.0 . | |
 | spec.podSecurityContext | | Custom [`v1.PodSecurityContext`](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#podsecuritycontext-v1-core) for the Helm job pod | |
 | spec.securityContext | | Custom [`v1.SecurityContext`](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.32/#securitycontext-v1-core) for the Helm job pod's containers | |
