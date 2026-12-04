@@ -170,7 +170,7 @@ docker run -d --restart unless-stopped \
     nginx:stable
 ```
 
-Or [install nginx](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/) and then run:
+Or [install nginx](https://docs.f5.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/) and then run:
 
 ```bash
 cp nginx.conf /etc/nginx/nginx.conf
