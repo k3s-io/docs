@@ -162,7 +162,7 @@ docker run -d --restart unless-stopped \
     nginx:stable
 ```
 
-または[Nginxをインストール](https://docs.nginx.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/)してから次を実行します：
+または[Nginxをインストール](https://docs.f5.com/nginx/admin-guide/installing-nginx/installing-nginx-open-source/)してから次を実行します：
 
 ```bash
 cp nginx.conf /etc/nginx/nginx.conf
