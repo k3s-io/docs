@@ -73,6 +73,7 @@ Options are documented on this page as CLI flags, but can also be passed as conf
 | `--flannel-iface` value     | N/A                  | Override default flannel interface        |
 | `--flannel-conf` value      | N/A                  | Override default flannel config file      |
 | `--flannel-cni-conf` value  | N/A                  | Override default flannel cni config file  |
+| `--apiserver-lb-policy` value | N/A | How the agent load-balancer selects a server for each new apiserver connection. See "[Agent load-balancer](../architecture.md#agent-load-balancer)" |
 
 ### Customized Flags
 
@@ -167,6 +168,7 @@ OPTIONS:
    --flannel-iface value                      (agent/networking) Override default flannel interface
    --flannel-conf value                       (agent/networking) Override default flannel config file
    --flannel-cni-conf value                   (agent/networking) Override default flannel cni config file
+   --apiserver-lb-policy value                (agent/networking) How the agent load-balancer selects a server for each new apiserver connection.
    --kubelet-arg value                        (agent/flags) Customized flag for kubelet process
    --kube-proxy-arg value                     (agent/flags) Customized flag for kube-proxy process
    --enable-pprof                             (experimental) Enable pprof endpoint on supervisor port

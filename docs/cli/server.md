@@ -306,6 +306,7 @@ OPTIONS:
    --flannel-iface value                      (agent/networking) Override default flannel interface
    --flannel-conf value                       (agent/networking) Override default flannel config file
    --flannel-cni-conf value                   (agent/networking) Override default flannel cni config file
+   --apiserver-lb-policy value                (agent/networking) How the agent load-balancer selects a server for each new apiserver connection.
    --vpn-auth value                           (agent/networking) (experimental) Credentials for the VPN provider. It must include the provider name and join key in the format name=<vpn-provider>,joinKey=<key>[,controlServerURL=<url>][,extraArgs=<args>] [$K3S_VPN_AUTH]
    --vpn-auth-file value                      (agent/networking) (experimental) File containing credentials for the VPN provider. It must include the provider name and join key in the format name=<vpn-provider>,joinKey=<key>[,controlServerURL=<url>][,extraArgs=<args>] [$K3S_VPN_AUTH_FILE]
    --kubelet-arg value                        (agent/flags) Customized flag for kubelet process
