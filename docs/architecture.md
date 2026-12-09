@@ -86,6 +86,19 @@ The default (and initially only) endpoint is seeded by the hostname from the `--
 Once connected to the cluster, the agent retrieves a list of kube-apiserver addresses from the Kubernetes service endpoint list in the default namespace.
 Endpoint addresses are synced to the load-balancer, which then maintains stable connections to all servers in the cluster, providing a connection to the kube-apiserver that tolerates outages of individual servers.
 
+The load-balancer selects a server for each new connection according to the policy set by the `--apiserver-lb-policy` agent flag:
+
+| Value | Effect |
+| ----- | ------ |
+| `first` (default) | All connections are sent to the same server. If that server fails, its connections are closed and new connections are sent to another server, preferring one that has recently recovered. |
+| `weighted-random` | Each new connection is sent to a healthy server selected at random. A server that has recently recovered is twice as likely to be selected. |
+
+The flag is set on each node individually, and has no effect on servers that run the kube-apiserver, as they connect to the local apiserver directly.
+
+:::info Version Gate
+The `apiserver-lb-policy` flag is available as of the TODO releases: TODO
+:::
+
 #### Node-password secrets
 
 Agents register to the cluster using the join token as credentials, along with a randomly generated password for the node.
