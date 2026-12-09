@@ -73,6 +73,7 @@ Options are documented on this page as CLI flags, but can also be passed as conf
 | `--flannel-iface` value     | N/A                  | Override default flannel interface        |
 | `--flannel-conf` value      | N/A                  | Override default flannel config file      |
 | `--flannel-cni-conf` value  | N/A                  | Override default flannel cni config file  |
+| `--disable-apiserver-lb` | N/A | Disable the agent's client-side load-balancer and connect directly to the configured server address |
 | `--apiserver-lb-policy` value | N/A | How the agent load-balancer selects a server for each new apiserver connection. See "[Agent load-balancer](../architecture.md#agent-load-balancer)" |
 
 ### Customized Flags
@@ -168,7 +169,6 @@ OPTIONS:
    --flannel-iface value                      (agent/networking) Override default flannel interface
    --flannel-conf value                       (agent/networking) Override default flannel config file
    --flannel-cni-conf value                   (agent/networking) Override default flannel cni config file
-   --apiserver-lb-policy value                (agent/networking) How the agent load-balancer selects a server for each new apiserver connection.
    --kubelet-arg value                        (agent/flags) Customized flag for kubelet process
    --kube-proxy-arg value                     (agent/flags) Customized flag for kube-proxy process
    --enable-pprof                             (experimental) Enable pprof endpoint on supervisor port
@@ -178,4 +178,5 @@ OPTIONS:
    --vpn-auth value                           (agent/networking) (experimental) Credentials for the VPN provider. It must include the provider name and join key in the format name=<vpn-provider>,joinKey=<key>[,controlServerURL=<url>][,extraArgs=<args>] [$K3S_VPN_AUTH]
    --vpn-auth-file value                      (agent/networking) (experimental) File containing credentials for the VPN provider. It must include the provider name and join key in the format name=<vpn-provider>,joinKey=<key>[,controlServerURL=<url>][,extraArgs=<args>] [$K3S_VPN_AUTH_FILE]
    --disable-apiserver-lb                     (agent/networking) (experimental) Disable the agent client-side load-balancer and connect directly to the configured server address
+   --apiserver-lb-policy value                (agent/networking) How the agent load-balancer selects a server for each new apiserver connection.
 ```
