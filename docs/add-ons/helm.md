@@ -256,3 +256,45 @@ spec:
           trustedIPs:
             - 10.0.0.0/8
 ```
+
+## Auto-Deploying Helm Charts
+
+The Helm Controller also acts on `HelmChart` resources created from files in the [manifests directory](../installation/packaged-components.md), so a chart can be installed at startup with no `helm` command.
+
+The example below deploys [Nodecode](https://nodecode.ai), a coding agent that runs in a container and keeps its state on a PersistentVolumeClaim. The provider key stays out of the `HelmChart`, in a Secret read through `valuesSecrets`. Replace `sk-nc-...` with a key from [nodecode.ai/account/keys](https://nodecode.ai/account/keys); [Install](https://nodecode.ai/docs/install) covers the other ways to run it.
+
+```yaml
+# /var/lib/rancher/k3s/server/manifests/nodecode.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: nodecode-values
+  namespace: kube-system
+stringData:
+  values.yaml: |-
+    env:
+      NODECODE_PROVIDER: nodecode
+      NODECODE_MODEL: nodecode-cyber-v1
+      NODECODE_API_KEY: sk-nc-...
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: nodecode
+  namespace: kube-system
+spec:
+  repo: https://nodecode-ai.github.io/helm-charts
+  chart: nodecode
+  targetNamespace: nodecode
+  createNamespace: true
+  valuesSecrets:
+    - name: nodecode-values
+      keys:
+        - values.yaml
+```
+
+The chart runs `nodecode serve` in a Deployment in the `nodecode` namespace, with its home on a PersistentVolumeClaim so sessions and settings survive restarts. Open a shell on the running agent:
+
+```sh
+kubectl exec -it deploy/nodecode -n nodecode -- nodecode
+```
