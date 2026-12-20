@@ -91,6 +91,11 @@ Chart values are used in the following order, from least to greatest precedence:
 
 Here's an example of how you might deploy Apache from the Bitnami chart repository, overriding some of the default chart values. Note that the HelmChart resource itself is in the `kube-system` namespace, but the chart's resources will be deployed to the `web` namespace, which is created in the same manifest. This can be useful if you want to keep your HelmChart resources separated from the resources they deploy.
 
+:::warning
+For each HelmChart, the Helm Controller creates a ServiceAccount in the namespace of the HelmChart resource, and binds it to the `cluster-admin` ClusterRole. The ServiceAccount exists for as long as the HelmChart does.
+Anyone who can create Pods in that namespace can run them with this ServiceAccount. Only create HelmChart resources in namespaces that are restricted to cluster administrators, such as `kube-system`, and use `spec.targetNamespace` to deploy the chart to another namespace.
+:::
+
 ```yaml
 apiVersion: v1
 kind: Namespace
