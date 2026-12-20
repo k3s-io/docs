@@ -12,6 +12,11 @@ You can use a combination of `INSTALL_K3S_EXEC`, `K3S_` environment variables, a
 The prefixed environment variables, `INSTALL_K3S_EXEC` value, and trailing shell arguments are all persisted into the service configuration.
 After installation, configuration may be altered by editing the environment file, editing the service configuration, or simply re-running the installer with new options.
 
+:::warning
+The `INSTALL_K3S_EXEC` value and trailing shell arguments are written to the systemd unit or openrc init script, which can be read by all local users. The prefixed environment variables are written to an environment file that can only be read by root.
+Use a [configuration file](#configuration-file) or environment variables for values that should be kept secret, such as the token or a datastore endpoint that contains credentials.
+:::
+
 To illustrate this, the following commands all result in the same behavior of registering a server without flannel and with a token:
 
 ```bash

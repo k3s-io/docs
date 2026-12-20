@@ -34,11 +34,13 @@ When running the `k3s server` command on these nodes, you must set the `datastor
 For example, a command like the following could be used to install the K3s server with a MySQL database as the external datastore and [set a token](../cli/server.md#cluster-options):
 
 ```bash
-curl -sfL https://get.k3s.io | sh -s - server \
-  --token=SECRET \
-  --datastore-endpoint="mysql://username:password@tcp(hostname:3306)/database-name" \
+curl -sfL https://get.k3s.io | K3S_TOKEN=SECRET \
+  K3S_DATASTORE_ENDPOINT="mysql://username:password@tcp(hostname:3306)/database-name" \
+  sh -s - server \
   --tls-san=<FIXED_IP> # Optional, needed if using a fixed registration address
 ```
+
+The token and datastore endpoint are passed as environment variables, as command line arguments are stored in the service configuration, which can be read by all local users. See [Configuration with install script](../installation/configuration.md#configuration-with-install-script) for more information.
 
 The datastore endpoint format differs based on the database type. For details, refer to the section on [datastore endpoint formats.](../datastore/datastore.md#datastore-endpoint-format-and-functionality)
 
@@ -65,9 +67,9 @@ cat /var/lib/rancher/k3s/server/token
 Additional server nodes can then be added [using the token](../cli/server.md#cluster-options):
 
 ```bash
-curl -sfL https://get.k3s.io | sh -s - server \
-  --token=SECRET \
-  --datastore-endpoint="mysql://username:password@tcp(hostname:3306)/database-name"
+curl -sfL https://get.k3s.io | K3S_TOKEN=SECRET \
+  K3S_DATASTORE_ENDPOINT="mysql://username:password@tcp(hostname:3306)/database-name" \
+  sh -s - server
 ```
 
 There are a few config flags that must be the same in all server nodes:
