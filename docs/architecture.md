@@ -96,7 +96,7 @@ The load-balancer selects a server for each new connection according to the poli
 The flag is set on each node individually, and has no effect on servers that run the kube-apiserver, as they connect to the local apiserver directly.
 
 :::info Version Gate
-The `apiserver-lb-policy` flag is available as of the K3s releases: v1.37.4+k3s1, v1.36.8+k3s1, and v1.35.12+k3s1.
+The `apiserver-lb-policy` flag is available as of the December 2026 K3s releases: v1.38.0+k3s1, v1.37.4+k3s1, v1.36.8+k3s1, and v1.35.12+k3s1.
 :::
 
 #### Node-password secrets
