@@ -117,7 +117,7 @@ The following options must be set to the same value on all servers in the cluste
 
 | Flag                         | Default                                                      | Description          |
 | ---------------------------- | ------------------------------------------------------------ | -------------------- |
-| `--data-dir value, -d` value | `/var/lib/rancher/k3s` or `${HOME}/.rancher/k3s` if not root | Folder to hold state |
+| `--data-dir value, -d` value | `/var/lib/rancher/k3s` or `${HOME}/.rancher/k3s` if not root | Root directory for k3s state. Kubelet root (/var/lib/kubelet) and containerd data are not moved. |
 
 ### Secrets Encryption
 
