@@ -12,6 +12,10 @@ Two nodes cannot have the same hostname.
 
 If multiple nodes will have the same hostname, or if hostnames may be reused by an automated provisioning system, use the `--with-node-id` option to append a random suffix for each node, or devise a unique name to pass with `--node-name` or `$K3S_NODE_NAME` for each node you add to the cluster.
 
+Each node must have a unique IP address that does not change after the node joins the cluster. Use static IP addresses or DHCP reservations. Dynamically assigned addresses that may change on reboot or lease renewal are not supported. This applies especially to server nodes.
+
+If a node's IP address changes, delete the node from the cluster with `kubectl delete node` and rejoin it. If the IP addresses of all server nodes change, run `k3s server --cluster-reset` on one server (see [`k3s server`](../cli/server.md)) then rejoin the other nodes.
+
 ## Architecture
 
 K3s is available for the following architectures:
