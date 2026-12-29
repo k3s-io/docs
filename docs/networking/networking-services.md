@@ -32,6 +32,7 @@ For more information on the possible configuration values, refer to `values.yaml
 To remove Traefik from your cluster, start all servers with the `--disable=traefik` flag.
 For more information, see [Managing Packaged Components](../installation/packaged-components.md).
 
+In the K3s v1.32 series, the packaged Traefik version changed from v2.11.18 in [v1.32.1+k3s1](https://github.com/k3s-io/k3s/releases/tag/v1.32.1%2Bk3s1) to v3.3.2 in [v1.32.2+k3s1](https://github.com/k3s-io/k3s/releases/tag/v1.32.2%2Bk3s1).
 For details on the specific version of Traefik included with K3s, consult the Release Notes for your version.
 
 ### Traefik Service Type
