@@ -2,6 +2,8 @@
 
 This repo contains the content of the K3s documentation website found at https://docs.k3s.io. Please open an issue if you have suggestions for new content or edits. We also gladly accept community PRs. 
 
+Each commit requires a [Developer Certificate of Origin (DCO) sign-off](https://github.com/k3s-io/k3s/blob/main/CONTRIBUTING.md#developer-certificate-of-origin). Configure Git with your real name and a reachable email address, then use `git commit -s` to add the `Signed-off-by` line.
+
 The website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
 
 ### Installation
