@@ -53,6 +53,8 @@ The following options control the operation of on-demand snapshots:
 | `--etcd-snapshot-dir` | Directory to save db snapshots. (Default location: `${data-dir}/server/db/snapshots`) |
 
 The data-dir value defaults to `/var/lib/rancher/k3s` and can be changed independently by setting the `--data-dir` flag.
+Place flags after the `save` subcommand. For example, if the server uses `/srv/k3s` as its data directory, run `k3s etcd-snapshot save --data-dir=/srv/k3s`.
+Run `k3s etcd-snapshot save --help` to see the available flags.
 
 The `--name` flag can only be set when running the `k3s etcd-snapshot save` command. The other two can also be part of the `k3s server` [configuration file](../installation/configuration.md#configuration-file)
 
