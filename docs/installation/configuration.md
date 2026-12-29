@@ -216,4 +216,6 @@ K3s uses a default kubelet configuration which is stored under `/var/lib/rancher
 2. By using the flag `--kubelet-arg=config=$PATHTOFILE`, where `$PATHTOFILE` is the path to a file that includes kubelet config parameters (e.g. `/etc/rancher/k3s/kubelet.conf`) or the flag `--kubelet-arg=config-dir=$PATHTODIR`, where `$PATHTODIR` is the path to a directory which can include files that contain kubelet config parameters (e.g. `/etc/rancher/k3s/kubelet.conf.d`)
 3. By using the flag `--kubelet-arg=$FLAG`, where `$FLAG` is a kubelet configuration parameter (e.g. `image-gc-high-threshold=100`). 
 
+Give each `--kubelet-arg` an explicit value, even for boolean flags. For example, use `--kubelet-arg=seccomp-default=true`. If you omit the value, K3s can interpret the next `--kubelet-arg` entry as the value of the preceding flag.
+
 When mixing kubelet CLI flags and configuration file drop-ins, pay attention to the [order of precedence](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/#kubelet-configuration-merging-order). 
